@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pet Name Generator 🐾</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;700&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <h1>Pet Name Generator <span class="emoji">🐾✨</span></h1>
+      <p class="tagline">Three cute generators — Dogs, Cats, and Other — for adorable, funny, and whimsical names.</p>
+    </header>
+
+    <section class="panel">
+      <div class="controls">
+        <div class="tabs" role="tablist" aria-label="Pet type">
+          <button class="tab active" data-type="dogs" role="tab" aria-selected="true">Dogs</button>
+          <button class="tab" data-type="cats" role="tab" aria-selected="false">Cats</button>
+          <button class="tab" data-type="other" role="tab" aria-selected="false">Other</button>
+        </div>
+
+        <form id="petForm" class="pet-form" onsubmit="return false;">
+          <div class="row">
+            <label>Species
+              <input id="species" name="species" placeholder="e.g. Dog, Cat, Rabbit" />
+            </label>
+            <label>Breed
+              <input id="breed" name="breed" placeholder="e.g. Beagle, Maine Coon" />
+            </label>
+          </div>
+
+          <div class="row">
+            <label>Size / Weight
+              <input id="size" name="size" placeholder="e.g. Small, 8 lbs, Large" />
+            </label>
+            <label>Color / Pattern
+              <input id="color" name="color" placeholder="e.g. Black & White, Calico" />
+            </label>
+          </div>
+
+          <div class="row">
+            <label>Personality
+              <input id="personality" name="personality" placeholder="e.g. sleepy, spunky, regal" />
+            </label>
+            <label>Gender
+              <select id="gender" name="gender">
+                <option value="neutral">Gender-neutral</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+              </select>
+            </label>
+          </div>
+        </form>
+
+        <div class="actions">
+          <button id="generateBtn" class="btn primary">Generate</button>
+          <button id="copyBtn" class="btn">Copy</button>
+          <button id="favBtn" class="btn heart">♡ Favorite</button>
+          <button id="showFavsBtn" class="btn">View Favorites</button>
+        </div>
+      </div>
+
+      <div class="display" aria-live="polite">
+        <div id="nameCard" class="name-card">
+          <div class="paw">🐶</div>
+          <div id="petName" class="pet-name">Press "Generate" to get a name!</div>
+          <div id="nameTag" class="name-tag">— Cute & funny names included</div>
+        </div>
+      </div>
+    </section>
+
+    <aside id="favorites" class="favorites hidden">
+      <div class="fav-header">
+        <h3>Favorites <span class="emoji">💖</span></h3>
+        <button id="closeFavs" class="btn small">Close</button>
+      </div>
+      <ul id="favList" class="fav-list"></ul>
+      <div class="fav-empty">No favorites yet — add one you love!</div>
+    </aside>
+
+    <footer class="footnote">
+      <small>Made with ❤️ — try mixing names for silly combos.</small>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
